@@ -7,8 +7,7 @@
 ## 🚀 Quick Links
 
 - 📖 **[Complete Setup Guide](SETUP_GUIDE.md)** - Detailed installation instructions
-- 🎥 **[Video Recording Guide](VIDEO_GUIDE.md)** - How to create your demo video
-- 📝 **[Assignment Requirements](ASSIGNMENT.md)** - Original job description
+
 
 ## 📦 Projects Overview
 
