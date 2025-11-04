@@ -1,0 +1,23 @@
+# Sample LinkedIn Profile URLs for Testing
+# These are public profiles of tech leaders
+
+https://www.linkedin.com/in/satyanadella/
+https://www.linkedin.com/in/sundarpichai/
+https://www.linkedin.com/in/jeffweiner08/
+https://www.linkedin.com/in/williamhgates/
+https://www.linkedin.com/in/reidhoffman/
+https://www.linkedin.com/in/sherylsandberg/
+https://www.linkedin.com/in/timcook/
+https://www.linkedin.com/in/marissameyer/
+https://www.linkedin.com/in/ericschmidt/
+https://www.linkedin.com/in/ginni-rometty/
+https://www.linkedin.com/in/arianaahuffington/
+https://www.linkedin.com/in/melindagates/
+https://www.linkedin.com/in/jack-dorsey/
+https://www.linkedin.com/in/evanwilliams/
+https://www.linkedin.com/in/benioff/
+https://www.linkedin.com/in/danielek/
+https://www.linkedin.com/in/adambain/
+https://www.linkedin.com/in/dickc/
+https://www.linkedin.com/in/travisk/
+https://www.linkedin.com/in/brianchesky/

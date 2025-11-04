@@ -1,0 +1,115 @@
+<div class="container">
+  <div class="card">
+    <h2 style="margin-bottom: 20px;">🤖 Generate Articles with AI</h2>
+    
+    <h3 style="margin-bottom: 10px; color: #555;">Method 1: AI Prompt</h3>
+    <p style="color: #666; margin-bottom: 10px;">Paste a list of titles with optional details:</p>
+    <form id="ai-form">
+      <textarea id="ai-prompt" placeholder="Example:
+1. Understanding Ruby on Rails | A comprehensive guide for beginners
+2. JavaScript Async/Await Patterns
+3. Docker Best Practices | Tips for containerizing applications
+4. GraphQL vs REST APIs
+5. React Hooks Deep Dive"></textarea>
+      <button type="submit">Generate with AI</button>
+    </form>
+    <div id="ai-response"></div>
+  </div>
+  
+  <div class="card">
+    <h3 style="margin-bottom: 10px; color: #555;">Method 2: Simple List</h3>
+    <p style="color: #666; margin-bottom: 10px;">One title per line (format: Title | Optional Details):</p>
+    <form id="bulk-form">
+      <textarea id="bulk-titles" placeholder="Python Design Patterns
+Machine Learning Basics | Introduction to ML concepts
+Kubernetes Tutorial
+TypeScript Advanced Types | Working with complex types
+SQL Query Optimization"></textarea>
+      <button type="submit">Generate Articles</button>
+    </form>
+    <div id="bulk-response"></div>
+  </div>
+  
+  <h2 style="margin: 40px 0 20px 0;">📚 Generated Articles (<%= @articles.count %>)</h2>
+  
+  <% if @articles.empty? %>
+    <div class="card">
+      <p style="color: #666; text-align: center;">No articles yet. Generate some using the forms above!</p>
+    </div>
+  <% else %>
+    <% @articles.each do |article| %>
+      <div class="card article-card" onclick="window.location.href='/articles/<%= article.id %>'">
+        <h3 class="article-title"><%= article.title %></h3>
+        <div class="article-meta">
+          By <%= article.author || 'AI Generator' %> • 
+          <%= article.created_at.strftime('%B %d, %Y') %>
+        </div>
+        <div class="article-excerpt">
+          <%= article.content.split("\n").first(3).join("\n")[0..200] %>...
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+
+<script>
+  // AI Prompt Form
+  document.getElementById('ai-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const prompt = document.getElementById('ai-prompt').value;
+    const responseDiv = document.getElementById('ai-response');
+    
+    responseDiv.innerHTML = '<div class="response">Generating articles with AI... This may take a minute.</div>';
+    
+    try {
+      const response = await fetch('/articles/ai_generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt })
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok) {
+        responseDiv.innerHTML = `<div class="response">✓ ${data.message}</div>`;
+        setTimeout(() => location.reload(), 2000);
+      } else {
+        responseDiv.innerHTML = `<div class="response" style="border-color: #f56565;">✗ ${data.error}</div>`;
+      }
+    } catch (error) {
+      responseDiv.innerHTML = `<div class="response" style="border-color: #f56565;">✗ ${error.message}</div>`;
+    }
+  });
+  
+  // Bulk Form
+  document.getElementById('bulk-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const titles = document.getElementById('bulk-titles').value;
+    const responseDiv = document.getElementById('bulk-response');
+    
+    responseDiv.innerHTML = '<div class="response">Generating articles... This may take a minute.</div>';
+    
+    try {
+      const response = await fetch('/articles/generate_bulk', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ titles })
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok) {
+        responseDiv.innerHTML = `<div class="response">✓ ${data.message}</div>`;
+        setTimeout(() => location.reload(), 2000);
+      } else {
+        responseDiv.innerHTML = `<div class="response" style="border-color: #f56565;">✗ ${data.error}</div>`;
+      }
+    } catch (error) {
+      responseDiv.innerHTML = `<div class="response" style="border-color: #f56565;">✗ ${error.message}</div>`;
+    }
+  });
+</script>

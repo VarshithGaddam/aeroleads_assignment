@@ -1,0 +1,12 @@
+# Sample Programming Topics for Blog Generation
+
+1. Understanding Ruby on Rails | A comprehensive guide for beginners
+2. JavaScript Async/Await Patterns | Modern asynchronous programming
+3. Docker Best Practices | Tips for containerizing applications
+4. GraphQL vs REST APIs | Choosing the right API architecture
+5. React Hooks Deep Dive | Understanding useState, useEffect, and custom hooks
+6. Python Design Patterns | Common patterns every developer should know
+7. Kubernetes Tutorial | Container orchestration basics
+8. TypeScript Advanced Types | Working with complex type systems
+9. SQL Query Optimization | Making your database queries faster
+10. Microservices Architecture | Building scalable distributed systems

@@ -1,0 +1,130 @@
+<div class="container">
+  <h1>📞 Autodialer</h1>
+  
+  <div class="stats">
+    <div class="stat-card">
+      <h3>Total Calls</h3>
+      <div class="number"><%= @stats[:total] %></div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+      <h3>Completed</h3>
+      <div class="number"><%= @stats[:completed] %></div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #f56565 0%, #c53030 100%);">
+      <h3>Failed</h3>
+      <div class="number"><%= @stats[:failed] %></div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);">
+      <h3>Busy/No Answer</h3>
+      <div class="number"><%= @stats[:busy] + @stats[:no_answer] %></div>
+    </div>
+  </div>
+  
+  <div class="section">
+    <h2>🤖 AI Command</h2>
+    <p style="color: #666; margin-bottom: 10px;">Type a command like: "call 18001234567"</p>
+    <form id="ai-form">
+      <input type="text" id="ai-command" placeholder='Try: "call 18001234567"' />
+      <button type="submit" class="ai-button" style="margin-top: 10px;">Execute AI Command</button>
+    </form>
+    <div id="ai-response"></div>
+  </div>
+  
+  <div class="section">
+    <h2>📋 Bulk Upload</h2>
+    <p style="color: #666; margin-bottom: 10px;">Paste phone numbers (one per line or comma-separated). Use 1800-xxx-xxxx for testing!</p>
+    <form id="bulk-form">
+      <textarea id="phone-numbers" placeholder="18001234567&#10;18009876543&#10;18005551234"></textarea>
+      <button type="submit" style="margin-top: 10px;">Start Calling</button>
+    </form>
+    <div id="bulk-response"></div>
+  </div>
+  
+  <div class="section">
+    <h2>📊 Call Logs</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Phone Number</th>
+          <th>Status</th>
+          <th>Twilio SID</th>
+          <th>Time</th>
+          <th>Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @calls.each do |call| %>
+          <tr>
+            <td><%= call.phone_number %></td>
+            <td><span class="status status-<%= call.status %>"><%= call.status %></span></td>
+            <td><%= call.twilio_sid || '-' %></td>
+            <td><%= call.created_at.strftime('%Y-%m-%d %H:%M:%S') %></td>
+            <td><%= call.error_message || '-' %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  // AI Command Form
+  document.getElementById('ai-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const command = document.getElementById('ai-command').value;
+    const responseDiv = document.getElementById('ai-response');
+    
+    responseDiv.innerHTML = '<div class="response">Processing...</div>';
+    
+    try {
+      const response = await fetch('/calls/ai_command', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ command })
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok) {
+        responseDiv.innerHTML = `<div class="response">✓ ${data.message}</div>`;
+        setTimeout(() => location.reload(), 2000);
+      } else {
+        responseDiv.innerHTML = `<div class="response" style="border-color: #f56565;">✗ ${data.error}</div>`;
+      }
+    } catch (error) {
+      responseDiv.innerHTML = `<div class="response" style="border-color: #f56565;">✗ ${error.message}</div>`;
+    }
+  });
+  
+  // Bulk Upload Form
+  document.getElementById('bulk-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const phoneNumbers = document.getElementById('phone-numbers').value;
+    const responseDiv = document.getElementById('bulk-response');
+    
+    responseDiv.innerHTML = '<div class="response">Processing...</div>';
+    
+    try {
+      const response = await fetch('/calls', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ phone_numbers: phoneNumbers })
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok) {
+        responseDiv.innerHTML = `<div class="response">✓ ${data.message}</div>`;
+        setTimeout(() => location.reload(), 2000);
+      } else {
+        responseDiv.innerHTML = `<div class="response" style="border-color: #f56565;">✗ ${data.error}</div>`;
+      }
+    } catch (error) {
+      responseDiv.innerHTML = `<div class="response" style="border-color: #f56565;">✗ ${error.message}</div>`;
+    }
+  });
+</script>
